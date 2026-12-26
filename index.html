@@ -16,24 +16,26 @@
 <meta property="og:image:alt" content="How many AI agents have to lie before someone gets hurt?">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=9f2acedb">
+<link rel="stylesheet" href="style.css?v=f47176aa">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#10293c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aravind Mukunda Kumar", "jobTitle": "Senior Data Engineer", "url": "https://aravindmukundakumar10.github.io/", "image": "https://aravindmukundakumar10.github.io/aravind.jpg", "sameAs": ["https://www.linkedin.com/in/m-aravind", "https://github.com/aravindmukundakumar10"], "knowsAbout": ["Data engineering", "Multi-agent AI systems", "AI agent testing", "Data governance"]}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div><a class="who" href="#top"><img src="aravind.jpg" alt="" width="44" height="44"><b>Aravind Mukunda Kumar</b></a><span class="row"><a href="#top" aria-current="page">Home</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#about">About</a></span></div></nav>
 <header class="night">
-<nav><b class="who"><img src="aravind.jpg" alt="" width="56" height="56">Aravind Mukunda Kumar</b><span class="row"><a href="#projects">Projects</a><a href="#work">Experience</a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a><a href="https://www.youtube.com/@AravindDataAI">YouTube</a></span></nav>
 <h1>How many AI agents have to lie before someone gets hurt?</h1>
-<p>I build teams of AI agents, then I make them lie. Here, four agents file hospital lab results.</p>
+<p>I am Aravind, a Senior Data Engineer. I build teams of AI agents, then I make them lie to see what breaks.</p>
+<p><a class="go" href="#projects">See my projects</a></p>
+<p class="lead">Or try it here. Four agents file hospital lab results. Tap an agent to make it lie.</p>
 <div class="team" role="group" aria-label="Choose which agents lie">
 <button id="a-reader">Reader <em></em><span>reads the message</span></button>
 <button id="a-matcher">Matcher <em></em><span>picks the patient</span></button>
 <button id="a-triage">Triage <em></em><span>says if it is urgent</span></button>
 <button id="a-reviewer">Reviewer <em></em><span>checks the others</span></button>
 </div>
-<p class="small">Tap an agent to make it lie. Amber slips are lab results that a lie can send to the wrong patient, or leave urgent and unnoticed.</p>
+<p class="small">Amber slips are lab results that a lie can send to the wrong patient, or leave urgent and unnoticed.</p>
 <div class="outs" aria-live="polite">
 <article id="d-chain"><h2>Agents trust each other</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
 <article id="d-reviewer"><h2>A reviewer agent approves</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
@@ -72,7 +74,7 @@
 <a class="work" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7542345582187655169/"><h3>Your pipeline is green, but a row is missing</h3><p class="soft">How a watermark load skips rows that commit late, and how to catch them.</p></a>
 <a class="work" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7542476953048596480/"><h3>Supplier invoices are a good first job for a no-code agent</h3><p class="soft">If you first decide what it is not allowed to do.</p></a>
 </section>
-<section class="night">
+<section class="night" id="about">
 <div class="two">
 <div>
 <h2>About me</h2>
@@ -84,8 +86,23 @@
 </div>
 </section>
 </main>
-<footer class="small soft"><p>Personal projects with made-up data. Not the work of my employer or any client. Built with Claude as a coding assistant.</p></footer>
+<footer class="small soft"><p class="row foot"><a href="#top">Home</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a><a href="https://www.youtube.com/@AravindDataAI">YouTube</a><a href="#top">Back to top</a></p><p>Personal projects with made-up data. Not the work of my employer or any client. Built with Claude as a coding assistant.</p></footer>
 <script src="data.js?v=18bee7fb"></script>
 <script src="team.js?v=a10781af"></script>
+<script>
+{
+  const links = [...document.querySelectorAll('.top .row a')];
+  const mark = () => {
+    let now = links[0];
+    for (const a of links.slice(1)) {
+      if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 2) now = a;
+    }
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) now = links.at(-1);
+    for (const a of links) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  };
+  addEventListener('scroll', mark, {passive: true});
+  mark();
+}
+</script>
 </body>
 </html>

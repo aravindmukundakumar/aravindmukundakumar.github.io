@@ -6,7 +6,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system
 header,main>section,footer{padding:clamp(32px,5vw,72px) max(5vw,16px)}
 header>*,section>*,footer>*{max-width:1120px;margin-inline:auto}
 main>section:not(.night)+section:not(.night){padding-top:0}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-bottom:clamp(28px,4vw,52px)}
 nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
 nav b{font-weight:700;align-self:center}
 h1,h2,h3{line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0 0 .5em}
@@ -76,5 +75,16 @@ table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;padding:12px 18px;background:#fff;color:#10293c;z-index:1}
 nav .row{gap:4px 22px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
-nav{align-items:center}.who{display:inline-flex;align-items:center;gap:14px}.who img{border-radius:50%;object-fit:cover}
-@media(max-width:480px){nav .row{gap:0 14px;font-size:.94rem}}
+.who{display:inline-flex;align-items:center;gap:14px}.who img{border-radius:50%;object-fit:cover}
+
+html{scroll-padding-top:84px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.top{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;--link:#fff;padding:8px max(5vw,16px);border-bottom:1px solid #2f526b}
+.top>div{max-width:1120px;margin-inline:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}.top a:hover,.top .row a[aria-current]{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:8px}
+.crumb{margin-bottom:12px}.crumb a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.lead{margin:28px 0 0;font-size:19px}.night .lead{color:#fff}
+.go.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.foot{max-width:none;gap:0 22px}
+.skip{z-index:3}
+@media(max-width:640px){.top b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .row{gap:0 16px;font-size:15px;flex-wrap:nowrap}}
