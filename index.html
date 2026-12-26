@@ -13,12 +13,18 @@
 <meta property="og:description" content="Portfolio of Aravind Mukunda Kumar, Senior Data Engineer. Teams of AI agents for real business problems, tested by making the agents lie. The first screen lets you choose which agents lie and see what goes wrong.">
 <meta property="og:image" content="https://aravindmukundakumar10.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="How many AI agents have to lie before someone gets hurt?">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10293c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aravind Mukunda Kumar", "jobTitle": "Senior Data Engineer", "url": "https://aravindmukundakumar10.github.io/", "image": "https://aravindmukundakumar10.github.io/aravind.jpg", "sameAs": ["https://www.linkedin.com/in/m-aravind", "https://github.com/aravindmukundakumar10"], "knowsAbout": ["Data engineering", "Multi-agent AI systems", "AI agent testing", "Data governance"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="night">
-<nav><b>Aravind Mukunda Kumar</b><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a></nav>
+<nav><b>Aravind Mukunda Kumar</b><span class="row"><a href="#projects">Projects</a><a href="#work">Experience</a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a></span></nav>
 <h1>How many AI agents have to lie before someone gets hurt?</h1>
 <p>I build teams of AI agents, then I make them lie. Here, four agents file hospital lab results.</p>
 <div class="team" role="group" aria-label="Choose which agents lie">
@@ -34,8 +40,8 @@
 <article id="d-source"><h2>A fixed check reads the original</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
 </div>
 </header>
-<main>
-<section>
+<main id="main">
+<section id="projects">
 <h2>Projects</h2>
 <div class="cards">
 <a class="card" href="lab-results.html"><b>1 lie</b><h3>The lab result and the wrong patient</h3><p>Healthcare. One lying agent was enough to defeat an honest reviewer agent on every message. Going back to the original stopped it.</p><span>See the project</span></a>
@@ -52,6 +58,15 @@
 <li><h3>Fix the design</h3><p class="soft">If a lie causes harm, change the wiring. A better prompt is not enough.</p></li>
 </ol>
 </section>
+<section id="work">
+<h2>What I do at work</h2>
+<ol class="steps three">
+<li><h3>Real-time healthcare data</h3><p class="soft">Built HL7 streaming in Microsoft Fabric that lands clinical events in about two minutes.</p></li>
+<li><h3>Platform moves and cost</h3><p class="soft">Led the move of core warehouse workflows from Azure Synapse to Microsoft Fabric for a manufacturer. Separately, cut compute costs by more than 60% with incremental processing.</p></li>
+<li><h3>Agents people use</h3><p class="soft">Built data and freight-tracking agents inside Microsoft Teams, with controlled user access.</p></li>
+</ol>
+<p><b>Tools:</b> Microsoft Fabric, Databricks, Snowflake, Azure, AWS, Google Cloud, Python, PySpark, SQL, Power BI, Copilot Studio, Microsoft Foundry.</p>
+</section>
 <section>
 <h2>Shorter notes on LinkedIn</h2>
 <a class="work" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7542345582187655169/"><h3>Your pipeline is green, but a row is missing</h3><p class="soft">How a watermark load skips rows that commit late, and how to catch them.</p></a>
@@ -61,8 +76,8 @@
 <div class="two">
 <div>
 <h2>About me</h2>
-<p>I am a Senior Data Engineer. I build data platforms on Microsoft Fabric, Databricks, Snowflake and Azure, and AI agents that work on governed, access-controlled data. My work has included real-time HL7 data for healthcare and data warehouses for manufacturing.</p>
-<p>On this site I take one industry problem at a time, build a small working answer, and show where it breaks.</p>
+<p>I am a Senior Data Engineer. I build data platforms on Microsoft Fabric, Databricks, Snowflake and Azure, and AI agents that work on governed, access-controlled data.</p>
+<p>Here I take one industry problem at a time, build a small working answer, and show where it breaks.</p>
 <a class="go" href="https://www.linkedin.com/in/m-aravind">Talk to me on LinkedIn</a>
 </div>
 <img class="me" src="aravind.jpg" alt="Aravind Mukunda Kumar" width="480" height="480" style="height:auto">

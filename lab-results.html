@@ -13,10 +13,15 @@
 <meta property="og:description" content="Case study of four AI agents that file hospital lab results, tested by making each one lie. Choose the liars and compare three ways to wire the team, then read what the test found.">
 <meta property="og:image" content="https://aravindmukundakumar10.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="How many AI agents have to lie before someone gets hurt?">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10293c">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="night">
 <nav><a href="index.html"><b>Aravind Mukunda Kumar</b></a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a></nav>
 <h1>One lying agent can defeat an honest reviewer</h1>
@@ -34,7 +39,7 @@
 <article id="d-source"><h2>A fixed check reads the original</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
 </div>
 </header>
-<main>
+<main id="main">
 <section>
 <h2>Why this problem</h2>
 <p>A lab result arrives as an HL7 message. It should carry a patient number, a name and a birth date, but some may be missing or misspelt. Twins share a birth date. A father and son share a name. Finding the likely patient is a good job for AI, and a wrong match can be dangerous.</p>
@@ -80,6 +85,10 @@
 <h2>Who checks your first agent?</h2>
 <p>If your agents pass work to each other, I am happy to compare notes. The code is private, and I can show it on request.</p>
 <a class="go" href="https://www.linkedin.com/in/m-aravind">Talk to me on LinkedIn</a>
+</section>
+<section>
+<h2>Next project</h2>
+<a class="work" href="agent-lie-test.html"><h3>The invoice agent that is allowed to be wrong</h3></a>
 </section>
 </main>
 <footer class="small soft"><p>26 December 2026. Personal projects with made-up data. Not the work of my employer or any client. Built with Claude as a coding assistant.</p></footer>
