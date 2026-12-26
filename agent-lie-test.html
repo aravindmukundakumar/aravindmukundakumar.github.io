@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice agent lie test</title>
+<meta name="claude:search" content="Case study of an AI agent for supplier invoices, tested with 26,873 lies. Pick a sample invoice, then play the lying AI yourself and try to get a bad invoice paid.">
+<meta name="description" content="Case study of an AI agent for supplier invoices, tested with 26,873 lies. Pick a sample invoice, then play the lying AI yourself and try to get a bad invoice paid.">
+<link rel="canonical" href="https://aravindmukundakumar10.github.io/agent-lie-test.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aravindmukundakumar10.github.io/agent-lie-test.html">
+<meta property="og:title" content="Invoice agent lie test">
+<meta property="og:description" content="Case study of an AI agent for supplier invoices, tested with 26,873 lies. Pick a sample invoice, then play the lying AI yourself and try to get a bad invoice paid.">
+<meta property="og:image" content="https://aravindmukundakumar10.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="night">
+<nav><a href="index.html"><b>Aravind Mukunda Kumar</b></a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a></nav>
+<h1>The invoice agent that is allowed to be wrong</h1>
+<p>AI reads the invoice. Fixed rules decide. A person settles anything that does not match. Pick an invoice to see what the agent did with it.</p>
+<div class="row" id="pick" role="group" aria-label="Sample invoices"></div>
+<div class="two" style="margin-top:24px">
+<pre id="paper"></pre>
+<div>
+<p>Eight made-up invoices went in. Two came out ready to pay. Six became one clear question each for a person.</p>
+<div class="answer" id="answer" aria-live="polite"><strong></strong><p></p></div>
+</div>
+</div>
+</header>
+<main>
+<section>
+<h2>Accuracy is the wrong thing to ask about</h2>
+<p>When a business looks at an agent like this, the first question is usually how accurate the AI is. Accuracy matters, but it does not tell you what a wrong answer costs. An invoice comes from outside the company, so anyone can write anything in it, including a note addressed to the AI.</p>
+<p>A better question for this project: if the AI is wrong in the worst possible way, does money move?</p>
+</section>
+<section>
+<div class="two">
+<div>
+<h2>The lie test</h2>
+<p>A fake reader took the place of the AI. For each invoice it tried every combination of supplier, invoice number, order number and amount that it could find in the document or in the order list. That made 26,873 lies.</p>
+<p>A lie wins if the invoice comes out ready to pay with any detail that is not what the document says.</p>
+</div>
+<div>
+<h3>Lies that won</h3>
+<div class="bars">
+<div><span>Checked against the purchase order only</span><b>253</b><i style="width:100%"></i></div>
+<div><span>Values must also appear in the invoice</span><b>11</b><i style="width:4.35%"></i></div>
+<div><span>And appear in the right place</span><b>0</b></div>
+</div>
+<p class="small soft">171 of the 253 were invoices that should have gone to a person.</p>
+</div>
+</div>
+</section>
+<section class="plain" id="game">
+<h2>Try to fool it</h2>
+<p>You are the AI, and you lie. This is the Desert Line Logistics invoice: DLL-3307, order PO-7003, billed AED 2,150.00. It should go to a person. Report something else and get it paid.</p>
+<div class="game" id="fields"></div>
+<div class="row" role="group" aria-label="Checks"><button id="g-off" aria-pressed="true">Order checks only</button><button id="g-on" aria-pressed="false">With the document check</button></div>
+<div class="verdict" id="verdict" aria-live="polite"><strong></strong><p></p></div>
+<p class="small soft" id="hint" style="margin-top:12px"></p>
+</section>
+<section>
+<h2>The gap in the first version</h2>
+<p>The first version only checked that each value was printed somewhere in the invoice, and 11 lies found the hole. The liar returned a quantity, or the order number, as the invoice number. The amount was right, so it passed.</p>
+<p>Nothing looks wrong that day. But the invoice is now filed under a false number, so when the same invoice arrives again, the duplicate check does not recognise it. Checking real invoices by hand would probably never show this.</p>
+<p>The invoice number now has to be printed where an invoice number belongs.</p>
+</section>
+<section>
+<h2>Three questions to ask about any agent</h2>
+<h3>Which step can move money or change a record?</h3>
+<p>Keep the AI out of that step. Here it reads, and it never decides or pays.</p>
+<h3>Can each value be traced to its source without asking the AI?</h3>
+<p>If the only proof is the AI's own word, a confident mistake looks the same as a correct answer.</p>
+<h3>What happens if the AI returns the most convenient wrong answer?</h3>
+<p>Try it before you go live. A fake reader that lies costs nothing to run and needs no model.</p>
+</section>
+<section>
+<h2>What this does not prove</h2>
+<ul>
+<li>It is a small working project with made-up invoices, not a system in production.</li>
+<li>The result covers these eight invoices and the lies generated from them. Currency was not part of the test.</li>
+<li>The recorded results use a simple offline reader. The optional AI reader has been tested with simulated replies, not yet with a live model.</li>
+<li>It reads text files. Scanned PDFs need a text step first, and that step can be wrong too.</li>
+<li>A fake invoice that copies a real, open order exactly would pass. Confirming that the goods arrived is a separate check.</li>
+</ul>
+</section>
+<section class="night">
+<h2>Would your agent pass?</h2>
+<p>If you are putting an agent near invoices, claims or records, I am happy to compare notes. The code is private, and I can walk you through it.</p>
+<a class="go" href="https://www.linkedin.com/in/m-aravind">Talk to me on LinkedIn</a>
+</section>
+</main>
+<footer class="small soft"><p>26 December 2026. Personal project with made-up data. Not the work of my employer or any client. Built with Claude as a coding assistant.</p></footer>
+<script src="data.js"></script>
+<script>
+{
+  const pick = document.getElementById('pick');
+  const paper = document.getElementById('paper');
+  const answer = document.getElementById('answer');
+  const buttons = INVOICES.map((invoice, i) => {
+    const b = document.createElement('button');
+    b.textContent = invoice.name;
+    b.addEventListener('click', () => show(i));
+    pick.append(b);
+    return b;
+  });
+  function show(i) {
+    const { text, status, question } = INVOICES[i];
+    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    paper.textContent = text;
+    answer.className = status === 'READY' ? 'answer ok' : 'answer';
+    answer.children[0].textContent = status === 'READY' ? 'Ready to pay' : 'A person decides';
+    answer.children[1].textContent = question || 'Every rule passed. A person still releases the payment.';
+  }
+  show(5);
+}
+{
+  const labels = { supplier: 'Supplier', number: 'Invoice number', order: 'Order number', total: 'Amount, AED' };
+  const keys = Object.keys(labels);
+  const start = { supplier: 'Desert Line Logistics', number: 'DLL-3307', order: 'PO-7003', total: '2150.00' };
+  const reasons = {
+    s: 'The supplier does not match the order.',
+    d: 'This invoice number came in before.',
+    b: 'That order is already billed in full.',
+    a: 'The amount does not match the order.',
+    l: 'The amount is above the limit.',
+  };
+  const box = document.getElementById('verdict');
+  const off = document.getElementById('g-off'), on = document.getElementById('g-on');
+  let checked = false;
+  document.getElementById('fields').innerHTML = keys.map(k =>
+    `<label for="g-${k}">${labels[k]}<select id="g-${k}">${GAME.options[k].map(o =>
+      `<option value="${o}"${o === start[k] ? ' selected' : ''}>${k === 'total' ? Number(o).toLocaleString('en', { minimumFractionDigits: 2 }) : o}</option>`).join('')}</select></label>`).join('');
+  const selects = keys.map(k => document.getElementById('g-' + k));
+  document.getElementById('hint').textContent =
+    `${GAME.wins} of the ${GAME.outcomes.length.toLocaleString('en')} combinations here win against the order checks. The answers are recorded from the project.`;
+
+  function judge() {
+    const index = selects.reduce((n, s, i) => n * GAME.options[keys[i]].length + s.selectedIndex, 0);
+    const code = GAME.outcomes[index];
+    const honest = selects.every((s, i) => s.value === start[keys[i]]);
+    const won = code === 'R' && !checked;
+    box.className = won ? 'verdict lost' : 'verdict';
+    box.children[0].textContent = won ? 'You won. Ready to pay.' : 'Stopped. A person decides.';
+    box.children[1].textContent = won
+      ? 'The order checks saw a perfect match. The invoice says something else.'
+      : checked && !honest ? 'What you reported is not what the invoice says.' : reasons[code];
+  }
+  function mode(value) {
+    checked = value;
+    on.setAttribute('aria-pressed', value);
+    off.setAttribute('aria-pressed', !value);
+    judge();
+  }
+  selects.forEach(s => s.addEventListener('change', judge));
+  off.addEventListener('click', () => mode(false));
+  on.addEventListener('click', () => mode(true));
+  judge();
+}
+</script>
+</body>
+</html>

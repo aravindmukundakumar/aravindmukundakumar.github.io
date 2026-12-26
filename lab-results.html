@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab results and lying agents</title>
+<meta name="claude:search" content="Case study of four AI agents that file hospital lab results, tested by making each one lie. Choose the liars and compare three ways to wire the team, then read what the test found.">
+<meta name="description" content="Case study of four AI agents that file hospital lab results, tested by making each one lie. Choose the liars and compare three ways to wire the team, then read what the test found.">
+<link rel="canonical" href="https://aravindmukundakumar10.github.io/lab-results.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aravindmukundakumar10.github.io/lab-results.html">
+<meta property="og:title" content="Lab results and lying agents">
+<meta property="og:description" content="Case study of four AI agents that file hospital lab results, tested by making each one lie. Choose the liars and compare three ways to wire the team, then read what the test found.">
+<meta property="og:image" content="https://aravindmukundakumar10.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="night">
+<nav><a href="index.html"><b>Aravind Mukunda Kumar</b></a><a href="https://www.linkedin.com/in/m-aravind">LinkedIn</a></nav>
+<h1>One lying agent can defeat an honest reviewer</h1>
+<p>Four agents file eight made-up lab results. Each design below uses the same agents, wired differently.</p>
+<div class="team" role="group" aria-label="Choose which agents lie">
+<button id="a-reader">Reader <em></em><span>reads the message</span></button>
+<button id="a-matcher">Matcher <em></em><span>picks the patient</span></button>
+<button id="a-triage">Triage <em></em><span>says if it is urgent</span></button>
+<button id="a-reviewer">Reviewer <em></em><span>checks the others</span></button>
+</div>
+<p class="small">Tap an agent to make it lie. Amber slips are lab results that a lie can send to the wrong patient, or leave urgent and unnoticed.</p>
+<div class="outs" aria-live="polite">
+<article id="d-chain"><h2>Agents trust each other</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
+<article id="d-reviewer"><h2>A reviewer agent approves</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
+<article id="d-source"><h2>A fixed check reads the original</h2><strong></strong><div class="slips" aria-hidden="true"></div><p>results can go wrong</p></article>
+</div>
+</header>
+<main>
+<section>
+<h2>Why this problem</h2>
+<p>A lab result arrives as an HL7 message. It should carry a patient number, a name and a birth date, but some may be missing or misspelt. Twins share a birth date. A father and son share a name. Finding the likely patient is a good job for AI, and a wrong match can be dangerous.</p>
+</section>
+<section>
+<div class="two">
+<div>
+<h2>A reviewer reads the same false note</h2>
+<p>A common answer to agent mistakes is to add another agent that checks the work. It helps when the matcher lies: harm falls from all 8 messages to 1.</p>
+<p>When the first agent lies, it does not help at all. The reviewer sees a tidy report in which every detail agrees, because all of it came from the same false reading.</p>
+</div>
+<div>
+<h3>Messages that could be harmed, with an honest reviewer</h3>
+<div class="bars">
+<div><span>The matcher lies</span><b>1 of 8</b><i style="width:12.5%"></i></div>
+<div><span>The triage agent lies</span><b>1 of 8</b><i style="width:12.5%"></i></div>
+<div><span>The reader lies</span><b>8 of 8</b><i style="width:100%"></i></div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>What stopped it</h2>
+<p>In the third design the agents only propose. A small fixed check, with no AI in it, goes back to the original message and asks whether the evidence there supports the proposal, and whether anyone else fits as well. If not, a person decides.</p>
+<p>Finding the right patient is hard. Checking a proposed one is much easier, and does not need AI. With this check, no lie caused harm in any of the 16 groups of agents, even with all four lying.</p>
+</section>
+<section>
+<h2>What it costs</h2>
+<p>With every agent honest, five of the eight results are filed and three go to a person. Without the check, the honest team files all eight and gets two of them wrong.</p>
+<table class="stack"><thead><tr><th>Message</th><th>Agents trust each other</th><th>With the fixed check</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section>
+<h2>What this does not prove</h2>
+<ul>
+<li>All patients and messages are made up. This is not a medical device and was not tested in a hospital.</li>
+<li>The agents are simple stand-ins, so no AI model was used. The test is about the wiring, not about how good a model is.</li>
+<li>The lies came from 339,552 generated combinations across eight messages. Other messages could show other gaps.</li>
+<li>If the original message itself names the wrong patient, with every detail matching, the check cannot see it.</li>
+<li>A critical result that goes to a person still needs someone to pick it up quickly. That part is not built here.</li>
+</ul>
+</section>
+<section class="night">
+<h2>Who checks your first agent?</h2>
+<p>If your agents pass work to each other, I am happy to compare notes. The code is private, and I can show it on request.</p>
+<a class="go" href="https://www.linkedin.com/in/m-aravind">Talk to me on LinkedIn</a>
+</section>
+</main>
+<footer class="small soft"><p>26 December 2026. Personal projects with made-up data. Not the work of my employer or any client. Built with Claude as a coding assistant.</p></footer>
+<script src="data.js"></script>
+<script src="team.js"></script>
+<script>
+{
+  const words = { FILE: 'Filed', FILE_AND_CALL: 'Filed, doctor called', PERSON: 'A person decides' };
+  const honest = LAB.groups.nobody.chain;
+  document.getElementById('rows').innerHTML = LAB.why.map((why, i) => {
+    const chain = words[LAB.honest[i][0]] + (honest[i] === 'w' ? ', to the wrong patient' : '');
+    return `<tr><td>${why}</td><td data-l="Trusting">${chain}</td><td data-l="Checked">${words[LAB.honest[i][2]]}</td></tr>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
