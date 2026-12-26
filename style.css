@@ -76,3 +76,4 @@ table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;padding:12px 18px;background:#fff;color:#10293c;z-index:1}
 nav .row{gap:4px 22px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+nav{align-items:center}.who{display:inline-flex;align-items:center;gap:14px}.who img{border-radius:50%;object-fit:cover}
