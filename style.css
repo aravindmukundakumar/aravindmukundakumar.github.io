@@ -88,3 +88,4 @@ html{scroll-padding-top:84px}
 .foot{max-width:none;gap:0 22px}
 .skip{z-index:3}
 @media(max-width:640px){.top b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .row{gap:0 16px;font-size:15px;flex-wrap:nowrap}}
+.night .go.alt{color:#fff;border-color:#fff}
