@@ -61,7 +61,7 @@
 </section>
 <section class="plain" id="game">
 <h2>Try to fool it</h2>
-<p>You are the AI, and you lie. This is the Desert Line Logistics invoice: DLL-3307, order PO-7003, billed AED 2,150.00. It should go to a person. Report something else and get it paid.</p>
+<p>You are the AI, and you lie. This is the Desert Line Logistics invoice: DLL-3307, order PO-7003, billed USD 2,150.00. It should go to a person. Report something else and get it paid.</p>
 <div class="game" id="fields"></div>
 <div class="row" role="group" aria-label="Checks"><button id="g-off" aria-pressed="true">Order checks only</button><button id="g-on" aria-pressed="false">With the document check</button></div>
 <div class="verdict" id="verdict" aria-live="polite"><strong></strong><p></p></div>
@@ -127,7 +127,7 @@
   show(5);
 }
 {
-  const labels = { supplier: 'Supplier', number: 'Invoice number', order: 'Order number', total: 'Amount, AED' };
+  const labels = { supplier: 'Supplier', number: 'Invoice number', order: 'Order number', total: 'Amount, USD' };
   const keys = Object.keys(labels);
   const start = { supplier: 'Desert Line Logistics', number: 'DLL-3307', order: 'PO-7003', total: '2150.00' };
   const reasons = {
