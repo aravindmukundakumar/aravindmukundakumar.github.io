@@ -1,6 +1,6 @@
 # Aravind Mukunda Kumar: portfolio
 
-Source of https://aravindmukundakumar10.github.io/
+Source of https://aravindmukundakumar.github.io/
 
 Plain HTML, CSS and JavaScript with no build step. `data.js` holds recorded results from the projects. The project code is private.
 
